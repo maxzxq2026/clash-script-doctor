@@ -1,0 +1,13 @@
+{
+  "name": "clash-script-doctor",
+  "version": "1.0.0",
+  "description": "Offline Clash / Mihomo extension script dry-run and diagnostics, with no dependencies.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "bin": { "clash-script-doctor": "bin/cli.js" },
+  "exports": "./lib/doctor.js",
+  "scripts": { "test": "node --test" },
+  "files": ["bin/", "lib/", "examples/", "SKILL.md", "README.md", "LICENSE"],
+  "keywords": ["clash", "mihomo", "clash-verge-rev", "diagnostics"],
+  "license": "MIT"
+}

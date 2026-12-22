@@ -1,0 +1,29 @@
+{
+  "mixed-port": 7890,
+  "mode": "rule",
+  "proxies": [
+    { "name": "香港 01", "type": "http", "server": "127.0.0.1", "port": 18080 },
+    { "name": "日本 02", "type": "http", "server": "127.0.0.1", "port": 18081 }
+  ],
+  "proxy-groups": [
+    { "name": "PROXY", "type": "select", "proxies": ["香港 01", "日本 02", "DIRECT"] },
+    { "name": "🤖 AI栏", "type": "select", "proxies": ["PROXY", "日本 02"] }
+  ],
+  "rules": [
+    "DOMAIN-SUFFIX,openai.com,🤖 AI栏",
+    "DOMAIN-SUFFIX,anthropic.com,🤖 AI栏",
+    "DOMAIN-SUFFIX,github.com,PROXY",
+    "DOMAIN-SUFFIX,example.org,PROXY",
+    "DOMAIN,localhost,DIRECT",
+    "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+    "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+    "GEOIP,CN,DIRECT",
+    "MATCH,PROXY"
+  ],
+  "dns": {
+    "enable": true,
+    "enhanced-mode": "fake-ip",
+    "nameserver": ["https://dns.example/dns-query"],
+    "fake-ip-filter": ["*.lan", "localhost"]
+  }
+}
