@@ -1,5 +1,7 @@
 # clash-script-doctor
 
+**v1.1.0** adds checks for duplicate node/group names, policy-group cycles, exposed controllers, DNS values, and listener ports.
+
 An offline, zero-dependency Node.js checker for Clash Verge Rev / Mihomo JavaScript extension scripts. It runs function main(config) { ...; return config; } against a local configuration and reports common mistakes before you load the result in the client.
 
 ## 痛点 / Why
@@ -55,6 +57,11 @@ For a typo such as 🤖AI栏, the missing-target error suggests 🤖 AI栏. The 
 | main(config) | Error | Missing main, thrown exception, timeout, or a return value that is not a plain JSON configuration object |
 | Rule targets | Error | Targets missing from proxies, policy groups, DIRECT, REJECT, or PASS; group-name suggestions ignore case, whitespace, and emoji |
 | Group members | Error | Missing proxy/group references and empty static groups |
+| Duplicate names | Error | Duplicate proxy/group names and conflicts with DIRECT, REJECT, or PASS |
+| Group cycles | Error | Circular proxy-group references, including self-reference |
+| Dangerous config | Warning | An all-interface external-controller without a non-empty secret; allow-lan adds context but does not warn alone |
+| DNS values | Error | Invalid fake-ip-range IPv4 CIDR or missing/invalid nameserver entries |
+| Listener ports | Error | Invalid or duplicate nonzero mixed-port/port/socks-port/redir-port/tproxy-port values; zero disables a listener |
 | Rule count | Warning | Resulting rule count is strictly more than 50% below the input count |
 | MATCH | Warning | Missing MATCH or a MATCH rule that is not last |
 | Duplicate/shadowed rules | Warning | Exact duplicate rules and later DOMAIN / DOMAIN-SUFFIX entries covered by an earlier DOMAIN-SUFFIX |
@@ -75,4 +82,4 @@ The suite uses only Node's built-in node:test and node:assert modules.
 
 ## 中文摘要
 
-这是一个 Node.js >=18、零依赖、离线运行的小工具。它将扩展脚本放进有 1 秒执行上限的 VM 子进程进行 dry-run，并报告策略组/节点引用、吞规则、MATCH、重复和遮蔽规则、DNS 丢项及规则格式问题。VM 沙箱不是恶意代码的安全边界，工具也不保证与内核完全兼容。运行 npm test 执行测试。
+这是 clash-script-doctor v1.1.0：一个 Node.js >=18、零依赖、离线运行的小工具。它将扩展脚本放进有 1 秒执行上限的 VM 子进程进行 dry-run，并检查策略组/节点引用、重名与循环引用、危险控制器配置、DNS 与端口值、吞规则、MATCH、重复和遮蔽规则、DNS 丢项及规则格式问题。VM 沙箱不是恶意代码的安全边界，工具也不保证与内核完全兼容。运行 npm test 执行测试。
